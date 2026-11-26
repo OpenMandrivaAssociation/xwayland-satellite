@@ -16,6 +16,7 @@ BuildRequires:	systemd-rpm-macros
 BuildRequires:	clang
 BuildRequires:	pkgconfig(xcb)
 BuildRequires:	pkgconfig(xcb-cursor)
+BuildRequires:	pkgconfig(systemd)
 
 Requires:	xwayland >= 23.1
 
@@ -34,14 +35,11 @@ Xwayland support themselves.
 # sentinel instead of trying (and failing) to run git. The code
 # explicitly handles VERGEN_IDEMPOTENT_OUTPUT in src/lib.rs.
 export VERGEN_IDEMPOTENT=true
-%cargo_build
+cargo build --offline --release --features systemd
 
 %install
 install -m 0755 -Dp target/release/%{name} %{buildroot}%{_bindir}/%{name}
 install -Dm 0644 %{S:2} %{buildroot}%{_userunitdir}/%{name}.service
-
-%postun
-%systemd_postun %{name}.service
 
 %files
 %license LICENSE
