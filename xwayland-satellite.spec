@@ -1,7 +1,7 @@
 %define debug_package %nil
 
 Name:		xwayland-satellite
-Version:	0.8.2
+Version:	0.8.3
 Release:	1
 Summary:	Rootless Xwayland integration for any Wayland compositor
 Group:		Graphical desktop/Other
